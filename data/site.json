@@ -47,8 +47,8 @@
       }
     ],
     "profileImage": {
-      "src": "/assets/images/profile/gaurav-kumar.jpg?v=2",
-      "srcset": "/assets/images/profile/gaurav-kumar-480.jpg?v=2 480w, /assets/images/profile/gaurav-kumar-720.jpg?v=2 720w, /assets/images/profile/gaurav-kumar-960.jpg?v=2 960w",
+      "src": "/assets/images/profile/gaurav-kumar.jpg?v=3",
+      "srcset": "/assets/images/profile/gaurav-kumar-480.jpg?v=3 480w, /assets/images/profile/gaurav-kumar-720.jpg?v=3 720w, /assets/images/profile/gaurav-kumar-960.jpg?v=4 960w",
       "alt": "Gaurav Kumar, Senior Software Engineer for e-commerce platforms"
     },
     "identityPillars": ["Engineer", "Architect", "Builder", "Problem Solver"],
