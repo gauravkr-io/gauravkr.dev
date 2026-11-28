@@ -3,23 +3,12 @@
  *
  * The initial theme is applied by a small inline script in each page head, so
  * the correct palette is on the document before first paint. This module owns
- * everything after that: reacting to the toggle, persisting the choice, and
- * following the system setting for visitors who have not chosen explicitly.
+ * everything after that: reacting to the toggle and persisting the choice.
+ * Visitors who have not chosen explicitly always get the light theme.
  */
 
 const STORAGE_KEY = 'gk-theme';
 const THEMES = ['light', 'dark'];
-
-function readStoredTheme() {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return THEMES.includes(stored) ? stored : null;
-  } catch {
-    // Private browsing and blocked storage both land here. Falling back to the
-    // system preference is the correct behaviour, so there is nothing to do.
-    return null;
-  }
-}
 
 function storeTheme(theme) {
   try {
@@ -30,11 +19,11 @@ function storeTheme(theme) {
 }
 
 export function currentTheme() {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
 export function applyTheme(theme) {
-  const next = THEMES.includes(theme) ? theme : 'dark';
+  const next = THEMES.includes(theme) ? theme : 'light';
   document.documentElement.setAttribute('data-theme', next);
   syncToggles(next);
   return next;
@@ -63,12 +52,5 @@ export function initThemeToggle() {
     if (!trigger) return;
     event.preventDefault();
     toggleTheme();
-  });
-
-  // Track the system setting only while the visitor has made no explicit choice.
-  const media = window.matchMedia('(prefers-color-scheme: light)');
-  media.addEventListener('change', (event) => {
-    if (readStoredTheme()) return;
-    applyTheme(event.matches ? 'light' : 'dark');
   });
 }
