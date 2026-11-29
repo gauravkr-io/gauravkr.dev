@@ -1040,3 +1040,36 @@
   display: block;
 }
 
+
+/* ==========================================================================
+   Active nav indicator
+   A gradient line that fades out at both ends. It draws in from the middle when a page loads. Shared by every page.
+   ========================================================================== */
+
+.site-nav__link[aria-current="page"]::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-nav-dot) 22%,
+    var(--accent-nav-dot) 78%,
+    transparent 100%
+  );
+  border-radius: 999px;
+  transform-origin: center;
+  animation: nav-line-in 520ms var(--ease-out, ease-out) both;
+}
+
+.site-nav__link[aria-current="page"]::before {
+  content: none;
+}
+
+@keyframes nav-line-in {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__link[aria-current="page"]::after {
+    animation: none;
+  }
+}

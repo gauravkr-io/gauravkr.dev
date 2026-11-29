@@ -18,8 +18,19 @@ const PARENT_PAGES = {
   '/pages/open-source-detail.html': '/pages/open-source.html'
 };
 
+/**
+ * Hosts may serve /pages/about.html as /pages/about or /pages/about/, and the
+ * home page as /index.html. Reduce every form to the path used in navigation.json.
+ */
+function normalizePath(path) {
+  let clean = path.replace(/\/index\.html$/, '/').replace(/\/+$/, '');
+  if (clean === '') return '/';
+  if (clean.startsWith('/pages/') && !clean.endsWith('.html')) clean += '.html';
+  return clean;
+}
+
 function activePath() {
-  const path = currentPagePath();
+  const path = normalizePath(currentPagePath());
   // Post pages live at /blogs/<slug>/ and share the Blogs entry.
   if (path.startsWith('/blogs/')) return '/pages/blogs.html';
   return PARENT_PAGES[path] ?? path;
@@ -89,7 +100,7 @@ function headerMarkup(site, navigation, active) {
                 <a
                   class="site-nav__link"
                   href="${item.path}"
-                  ${raw(item.path === active ? 'aria-current="page"' : '')}
+                  ${raw(normalizePath(item.path) === active ? 'aria-current="page"' : '')}
                 >${item.label}</a>
               </li>
             `
@@ -147,7 +158,7 @@ function mobileNavMarkup(site, navigation, active) {
               <a
                 class="mobile-nav__link"
                 href="${item.path}"
-                ${raw(item.path === active ? 'aria-current="page"' : '')}
+                ${raw(normalizePath(item.path) === active ? 'aria-current="page"' : '')}
               >
                 <span class="mobile-nav__index">${String(index + 1).padStart(2, '0')}</span>
                 <span>${item.label}</span>
