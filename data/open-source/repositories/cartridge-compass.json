@@ -1,0 +1,88 @@
+{
+  "repository": {
+    "slug": "cartridge-compass",
+    "title": "Cartridge Compass",
+    "subtitle": "Project context for AI agents working in SFCC",
+    "summary": "Nine agent skills that give an AI coding agent a map of a real Salesforce Commerce Cloud project, across sites, cartridges and repositories. It is read-only and says unknown instead of guessing.",
+    "overview": [
+      "AI coding agents already know Salesforce Commerce Cloud. What they do not know is your project, and in SFCC that gap causes real mistakes.",
+      "Cartridge Compass gives the agent a map of how your sites, cartridges and repositories are wired. It builds on Salesforce's official B2C Developer Tooling, which teaches the agent the platform, and adds project-level intelligence across many sites, many repositories and legacy code."
+    ],
+    "topic": "Agent Skills",
+    "status": "Released",
+    "version": "1.1.0",
+    "repoUrl": "https://github.com/gauravkr-io/cartridge-compass-skills",
+    "technologies": [
+      "SFCC",
+      "SFRA",
+      "Claude Code",
+      "Cursor",
+      "GitHub Copilot",
+      "Codex",
+      "Agent Skills"
+    ],
+    "coverImage": "/assets/images/open-source/cartridge-compass.webp",
+    "visible": true,
+    "problem": {
+      "title": "What goes wrong without project context",
+      "intro": "An agent that knows the platform can still get a real project wrong. Without project context, it can:",
+      "items": [
+        "Edit a controller that never runs, because a cartridge further left in the path wins",
+        "Change a shared cartridge without realising it reaches every brand",
+        "Assume one hook fires, when every registered implementation runs in path order",
+        "Apply SFRA patterns to SiteGenesis code",
+        "Invent APIs, hooks, endpoints or cartridge paths"
+      ]
+    },
+    "capabilities": {
+      "title": "What the nine skills cover",
+      "items": [
+        {
+          "title": "What runs",
+          "description": "Which controller chain, template, script or hook wins, site by site."
+        },
+        {
+          "title": "Blast radius",
+          "description": "Which sites a change reaches, and what depends on the file."
+        },
+        {
+          "title": "Legacy",
+          "description": "Safe SiteGenesis and pipeline changes, and proof before removing dead code."
+        },
+        {
+          "title": "Cross-repo",
+          "description": "How multiple repositories and headless storefronts fit together."
+        },
+        {
+          "title": "Verify and review",
+          "description": "Checks that APIs and hooks actually exist, and catches SFCC-specific mistakes."
+        },
+        {
+          "title": "Instance safety",
+          "description": "Knows what it must never run without asking."
+        }
+      ]
+    },
+    "commandHighlight": "One command resolves a route across every site at once, and shows exactly where a cartridge hides the code your agent was about to edit.",
+    "compatibility": {
+      "title": "Works with",
+      "items": [
+        "Claude Code",
+        "Cursor",
+        "GitHub Copilot",
+        "Codex"
+      ]
+    },
+    "guarantees": [
+      "One command install, zero dependencies",
+      "Read-only, never touches your instance or credentials",
+      "Says unknown instead of guessing"
+    ],
+    "callToAction": {
+      "headline": "Try it on your project",
+      "text": "Tell me what breaks, if anything. A star on GitHub helps more SFCC developers find it.",
+      "buttonLabel": "View on GitHub",
+      "url": "https://github.com/gauravkr-io/cartridge-compass-skills"
+    }
+  }
+}

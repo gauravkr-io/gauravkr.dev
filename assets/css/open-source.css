@@ -1,0 +1,215 @@
+/* --------------------------------------------------------------------------
+   Open source pages
+   Repository cards and the detail template. Built on the shared glass
+   surfaces, so these rules only add what is specific to a repository.
+   -------------------------------------------------------------------------- */
+
+/* The cover is a 3:2 overview graphic, so the frame matches it and nothing is cropped */
+.card-grid--repos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.entry-card--repo .entry-card__media {
+  aspect-ratio: 3 / 2;
+}
+
+.repo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.repo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem 0.28rem 0.55rem;
+  border: var(--border-width) solid var(--accent-border);
+  border-radius: 999px;
+  background-color: var(--accent-wash);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--accent-strong);
+}
+
+.repo-badge svg {
+  flex: none;
+}
+
+.repo-card__github {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border: var(--border-width) solid var(--glass-edge);
+  border-radius: 999px;
+  background-color: var(--glass-bg-strong);
+  box-shadow: var(--glass-highlight);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-strong);
+  transition: transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.repo-card__github:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: var(--glass-shadow-lift), var(--glass-highlight);
+}
+
+.entry-card--repo .entry-card__foot {
+  flex-wrap: wrap;
+}
+
+.repo-foot {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------- Detail */
+
+.repo-hero {
+  margin-bottom: 0;
+  border-color: var(--glass-border);
+  padding: var(--space-2);
+  background-color: var(--glass-bg);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  backdrop-filter: blur(var(--glass-blur-card)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-card)) saturate(150%);
+}
+
+.repo-hero img {
+  aspect-ratio: 3 / 2;
+  border-radius: calc(var(--radius-lg) - 4px);
+}
+
+.repo-panel {
+  padding: var(--space-8);
+  border: var(--border-width) solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--glass-bg);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  backdrop-filter: blur(var(--glass-blur-card)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-card)) saturate(150%);
+}
+
+.repo-panel__intro {
+  margin-bottom: var(--space-5);
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.repo-capabilities {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.repo-command {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-5);
+  border-left-width: 1px;
+  border-radius: var(--radius-xl);
+}
+
+.repo-command__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 1rem;
+  background: var(--grad-brand);
+  color: #fff;
+  box-shadow: 0 8px 20px var(--btn-glow);
+}
+
+.repo-command__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.repo-command .callout__text {
+  font-size: var(--text-lg);
+  color: var(--text-strong);
+}
+
+.repo-compat {
+  gap: var(--space-3);
+}
+
+.repo-compat .chip {
+  padding: 0.55rem 1.1rem;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.repo-guarantees {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  list-style: none;
+}
+
+.repo-guarantee {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-bg);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  backdrop-filter: blur(var(--glass-blur-card)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-card)) saturate(150%);
+  color: var(--text-strong);
+  font-weight: var(--weight-medium, 500);
+  line-height: var(--leading-normal);
+}
+
+.repo-guarantee__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  background: var(--grad-brand);
+  color: #fff;
+}
+
+.repo-cta {
+  margin-top: var(--section-gap-sm);
+}
+
+@media (max-width: 40rem) {
+  .repo-panel {
+    padding: var(--space-6);
+  }
+
+  .repo-command {
+    flex-direction: column;
+  }
+
+  .entry-card--repo .entry-card__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repo-card__github {
+    transition: none;
+  }
+
+  .repo-card__github:hover {
+    transform: none;
+  }
+}

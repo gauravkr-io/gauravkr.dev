@@ -14,7 +14,8 @@ import { getNavigation, getSite } from './data-loader.js';
 const PARENT_PAGES = {
   '/pages/service-detail.html': '/pages/services.html',
   '/pages/blog-post.html': '/pages/blogs.html',
-  '/pages/course-detail.html': '/pages/courses.html'
+  '/pages/course-detail.html': '/pages/courses.html',
+  '/pages/open-source-detail.html': '/pages/open-source.html'
 };
 
 function activePath() {

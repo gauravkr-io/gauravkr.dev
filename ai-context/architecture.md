@@ -111,6 +111,7 @@ slug shows a "Post not found" state and never redirects.
 | `render-videos.js` | Video cards and the click to load player |
 | `render-links.js` | The links page |
 | `render-courses.js` | Course cards, list filtering, course template |
+| `render-open-source.js` | Repository cards, topic filtering, repository template |
 | `render-technologies.js` | Technology stack grid |
 | `render-contact.js` | Contact page and form validation |
 | `analytics.js` | Loads the Cloudflare beacon when enabled |
@@ -169,6 +170,6 @@ does not know, because saving in the editor could drop it.
 - **Clearing the cache by address.** `/clear-cache/` sends `Clear-Site-Data: "cache"`. Chrome and
   Edge honour it. Safari and Firefox do not.
 - **Scheduled posts need a rebuild.** A future date takes effect on the first build on or after it.
-- **Detail pages for services and courses** still use `?slug=` and are not in the sitemap.
+- **Detail pages for services, courses and open source** still use `?slug=` and are not in the sitemap.
 - **Three CDN dependencies at runtime**, fonts, the Bootstrap grid and mermaid. All could be vendored
   if offline resilience matters more than cache sharing.

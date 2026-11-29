@@ -6,6 +6,7 @@
     { "label": "Blogs",    "path": "/pages/blogs.html",     "visible": true },
     { "label": "Videos",   "path": "/pages/videos.html",    "visible": false },
     { "label": "Courses",  "path": "/pages/courses.html",   "visible": true },
+    { "label": "Open Source", "path": "/pages/open-source.html", "visible": true },
     { "label": "Contact",  "path": "/pages/contact.html",   "visible": true }
   ]
 }

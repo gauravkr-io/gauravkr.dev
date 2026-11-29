@@ -100,6 +100,98 @@ async function validateVideos(root, errors) {
   });
 }
 
+const GITHUB_URL = /^https:\/\/github\.com\/[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\/[A-Za-z0-9._-]+)?\/?$/;
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+async function validateOpenSource(root, errors) {
+  const file = 'data/open-source/open-source-index.json';
+  const data = await readJson(root, file, errors);
+  if (!data) return;
+
+  const meta = data.openSourceMeta;
+  if (!meta || typeof meta !== 'object') {
+    errors.push(`${file}: "openSourceMeta" is required (eyebrow, headline, intro, githubLabel, githubUrl)`);
+  } else {
+    for (const field of ['eyebrow', 'headline', 'intro', 'githubLabel', 'githubUrl']) {
+      need(errors, file, 'openSourceMeta', meta, field, 'string');
+    }
+    if (typeof meta.githubUrl === 'string' && !GITHUB_URL.test(meta.githubUrl)) {
+      errors.push(`${file}: openSourceMeta: githubUrl "${meta.githubUrl}" must be an https://github.com/ address`);
+    }
+  }
+
+  const topics = data.topics;
+  if (!Array.isArray(topics) || topics[0] !== 'All' || topics.some((topic) => typeof topic !== 'string' || topic.trim() === '')) {
+    errors.push(`${file}: "topics" must be a list of non-empty names that starts with "All"`);
+  } else if (new Set(topics).size !== topics.length) {
+    errors.push(`${file}: "topics" lists the same name twice`);
+  }
+  if (!Array.isArray(data.repositories)) {
+    errors.push(`${file}: "repositories" must be a list`);
+    return;
+  }
+
+  const seen = new Map();
+  for (const [index, repository] of data.repositories.entries()) {
+    const label = `repositories[${index}]${repository?.slug ? ` "${repository.slug}"` : ''}`;
+    for (const field of ['slug', 'title', 'summary', 'topic', 'status', 'repoUrl', 'coverImage']) {
+      need(errors, file, label, repository, field, 'string');
+    }
+    need(errors, file, label, repository, 'visible', 'boolean');
+    need(errors, file, label, repository, 'order', 'number');
+    checkEntryBasics(errors, file, label, repository ?? {});
+
+    const slug = repository?.slug;
+    if (typeof slug === 'string' && slug.trim() !== '') {
+      if (!SLUG.test(slug)) {
+        errors.push(`${file}: ${label}: slug "${slug}" must be lower-case kebab case`);
+      } else if (seen.has(slug)) {
+        errors.push(`${file}: ${label}: slug "${slug}" is already used by repositories[${seen.get(slug)}]`);
+      } else {
+        seen.set(slug, index);
+      }
+    }
+    if (typeof repository?.topic === 'string' && Array.isArray(topics) && !topics.includes(repository.topic)) {
+      errors.push(`${file}: ${label}: topic "${repository.topic}" is not in "topics" (${topics.join(', ')})`);
+    }
+    if (typeof repository?.repoUrl === 'string' && !GITHUB_URL.test(repository.repoUrl)) {
+      errors.push(`${file}: ${label}: repoUrl "${repository.repoUrl}" must be an https://github.com/ address`);
+    }
+    if (typeof repository?.coverImage === 'string' && repository.coverImage.trim() !== '' && !(await exists(join(root, repository.coverImage.split('?')[0])))) {
+      errors.push(`${file}: ${label}: cover file is missing: ${repository.coverImage}`);
+    }
+
+    // The detail page reads one file per repository, so it has to exist and agree with the index.
+    if (typeof slug === 'string' && SLUG.test(slug)) {
+      const detailFile = `data/open-source/repositories/${slug}.json`;
+      const detail = await readJson(root, detailFile, errors);
+      if (!detail) continue;
+      const entry = detail.repository;
+      if (!entry || typeof entry !== 'object') {
+        errors.push(`${detailFile}: "repository" object is required`);
+        continue;
+      }
+      if (entry.slug !== slug) errors.push(`${detailFile}: slug "${entry.slug}" does not match the file name "${slug}"`);
+      for (const field of ['title', 'summary', 'topic', 'status', 'repoUrl', 'coverImage']) {
+        need(errors, detailFile, 'repository', entry, field, 'string');
+      }
+      need(errors, detailFile, 'repository', entry, 'visible', 'boolean');
+      if (!Array.isArray(entry.overview) || entry.overview.length === 0) {
+        errors.push(`${detailFile}: repository: "overview" must be a list of paragraphs`);
+      }
+      if (typeof entry.repoUrl === 'string' && !GITHUB_URL.test(entry.repoUrl)) {
+        errors.push(`${detailFile}: repository: repoUrl "${entry.repoUrl}" must be an https://github.com/ address`);
+      }
+      if (typeof entry.callToAction?.url === 'string' && !GITHUB_URL.test(entry.callToAction.url)) {
+        errors.push(`${detailFile}: repository.callToAction: url "${entry.callToAction.url}" must be an https://github.com/ address`);
+      }
+      if (typeof entry.coverImage === 'string' && entry.coverImage.trim() !== '' && !(await exists(join(root, entry.coverImage.split('?')[0])))) {
+        errors.push(`${detailFile}: repository: cover file is missing: ${entry.coverImage}`);
+      }
+    }
+  }
+}
+
 async function validateLinks(root, errors) {
   const file = 'data/links.json';
   const data = await readJson(root, file, errors);
@@ -273,6 +365,7 @@ export async function validate(root = defaultRoot) {
   const broken = new Set(errors.map((message) => message.split(':')[0]));
   if (!broken.has('data/videos.json')) await validateVideos(root, errors);
   if (!broken.has('data/links.json')) await validateLinks(root, errors);
+  if (!broken.has('data/open-source/open-source-index.json')) await validateOpenSource(root, errors);
   if (!broken.has('data/navigation.json')) await validateNavigation(root, errors);
   if (!broken.has('data/site.json')) await validateSite(root, errors);
   if (!broken.has('data/blogs/blogs-meta.json')) await validateBlogMeta(root, errors);

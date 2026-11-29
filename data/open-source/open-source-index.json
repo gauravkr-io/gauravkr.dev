@@ -1,0 +1,47 @@
+{
+  "openSourceMeta": {
+    "eyebrow": "Open Source",
+    "headline": "Tools, designs and templates I build in the open",
+    "intro": "Repositories I publish for other engineers to use, learn from and build on. Expect developer tools, starter templates, architecture references and learning projects, all free to use and open to contributions.",
+    "githubLabel": "See everything on GitHub",
+    "githubUrl": "https://github.com/gauravkr-io"
+  },
+  "topics": [
+    "All",
+    "Agent Skills",
+    "Templates",
+    "Architecture",
+    "Learning",
+    "Tools"
+  ],
+  "repositories": [
+    {
+      "slug": "cartridge-compass",
+      "title": "Cartridge Compass",
+      "subtitle": "Project context for AI agents working in SFCC",
+      "summary": "Nine agent skills that give an AI coding agent a map of a real Salesforce Commerce Cloud project, across sites, cartridges and repositories. It is read-only and says unknown instead of guessing.",
+      "topic": "Agent Skills",
+      "technologies": [
+        "SFCC",
+        "SFRA",
+        "Claude Code",
+        "Cursor",
+        "GitHub Copilot",
+        "Codex",
+        "Agent Skills"
+      ],
+      "badges": [
+        "9 skills",
+        "Read-only",
+        "Zero dependencies"
+      ],
+      "version": "1.1.0",
+      "status": "Released",
+      "repoUrl": "https://github.com/gauravkr-io/cartridge-compass-skills",
+      "coverImage": "/assets/images/open-source/cartridge-compass.webp",
+      "featured": true,
+      "visible": true,
+      "order": 1
+    }
+  ]
+}

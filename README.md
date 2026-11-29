@@ -71,6 +71,7 @@ a content file, or use the browser editor at `/admin` (see [ai-context/editor-se
 | Videos | `data/videos.json` |
 | The links page for a social profile | `data/links.json` |
 | Course list and single courses | `data/courses/` |
+| Open source list and each repository page | `data/open-source/` |
 
 ### Adding a blog post
 

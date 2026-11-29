@@ -65,6 +65,14 @@
           "icon": "layers",
           "visible": true,
           "order": 3
+        },
+        {
+          "label": "Open Source",
+          "description": "Tools and templates, free to use",
+          "url": "/pages/open-source.html",
+          "icon": "branch",
+          "visible": true,
+          "order": 4
         }
       ]
     },

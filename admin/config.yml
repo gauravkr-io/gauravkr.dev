@@ -149,6 +149,104 @@ collections:
                   - { label: Visible, name: visible, widget: boolean, default: true }
                   - { label: Order, name: order, widget: number, value_type: int, default: 1 }
 
+  # --------------------------------------------------------------- Open source
+  - name: open-source
+    label: Open source
+    files:
+      - name: open-source-index
+        label: Open source page and repository list
+        file: data/open-source/open-source-index.json
+        format: json
+        fields:
+          - label: Page text
+            name: openSourceMeta
+            widget: object
+            fields:
+              - { label: Small heading, name: eyebrow, widget: string }
+              - { label: Headline, name: headline, widget: string }
+              - { label: Introduction, name: intro, widget: text }
+              - { label: GitHub link label, name: githubLabel, widget: string }
+              - { label: GitHub profile address, name: githubUrl, widget: string, pattern: ['^https://github\.com/', 'An https://github.com/ address.'] }
+          - { label: Topics, name: topics, widget: list, hint: 'Keep "All" first. A chip only shows when a visible repository uses the topic. A repository can only use a topic listed here.' }
+          - label: Repositories
+            name: repositories
+            widget: list
+            label_singular: repository
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Slug, name: slug, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lower-case words joined by hyphens.'], hint: 'Must match the name of its detail file under data/open-source/repositories/.' }
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Topic, name: topic, widget: string, hint: 'Must be one of the topics above.' }
+              - { label: Technologies, name: technologies, widget: list }
+              - { label: Badges, name: badges, widget: list, required: false, hint: 'Short highlights shown on the card, for example Read-only.' }
+              - { label: Version, name: version, widget: string, required: false }
+              - { label: Status, name: status, widget: string, hint: 'For example Released.' }
+              - { label: GitHub address, name: repoUrl, widget: string, pattern: ['^https://github\.com/', 'An https://github.com/ address.'] }
+              - { label: Cover image, name: coverImage, widget: string, hint: 'For example /assets/images/open-source/cartridge-compass.webp. A 3:2 image fits the card without cropping.' }
+              - { label: Featured, name: featured, widget: boolean, default: false }
+              - { label: Visible, name: visible, widget: boolean, default: true }
+              - { label: Order, name: order, widget: number, value_type: int, default: 1 }
+
+      - name: cartridge-compass
+        label: Cartridge Compass detail page
+        file: data/open-source/repositories/cartridge-compass.json
+        format: json
+        fields:
+          - label: Repository
+            name: repository
+            widget: object
+            fields:
+              - { label: Slug, name: slug, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Overview paragraphs, name: overview, widget: list }
+              - { label: Topic, name: topic, widget: string }
+              - { label: Status, name: status, widget: string }
+              - { label: Version, name: version, widget: string, required: false }
+              - { label: GitHub address, name: repoUrl, widget: string }
+              - { label: Technologies, name: technologies, widget: list }
+              - { label: Cover image, name: coverImage, widget: string }
+              - { label: Visible, name: visible, widget: boolean, default: true }
+              - label: Problem
+                name: problem
+                widget: object
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Introduction, name: intro, widget: text }
+                  - { label: Items, name: items, widget: list }
+              - label: Capabilities
+                name: capabilities
+                widget: object
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - label: Items
+                    name: items
+                    widget: list
+                    label_singular: capability
+                    summary: '{{fields.title}}'
+                    fields:
+                      - { label: Title, name: title, widget: string }
+                      - { label: Description, name: description, widget: text }
+              - { label: Command highlight, name: commandHighlight, widget: text }
+              - label: Compatibility
+                name: compatibility
+                widget: object
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Items, name: items, widget: list }
+              - { label: Guarantees, name: guarantees, widget: list }
+              - label: Call to action
+                name: callToAction
+                widget: object
+                fields:
+                  - { label: Headline, name: headline, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Button label, name: buttonLabel, widget: string }
+                  - { label: Address, name: url, widget: string }
+
   # ------------------------------------------------------------ Site settings
   - name: settings
     label: Site settings

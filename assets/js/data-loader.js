@@ -184,3 +184,22 @@ export async function getCourse(slug) {
   const { course } = await fetchJson(`courses/courses/${slug}.json`);
   return course;
 }
+
+/* -------------------------------------------------------------------------
+   Open source
+   ------------------------------------------------------------------------- */
+
+export async function getOpenSourceIndex() {
+  const payload = await fetchJson('open-source/open-source-index.json');
+  const repositories = visibleEntries(payload.repositories);
+  // A topic chip only appears when a visible repository uses it, so the list
+  // can name future topics without showing empty filters today.
+  const used = new Set(repositories.map((repository) => repository.topic));
+  const topics = (payload.topics ?? []).filter((topic) => topic === 'All' || used.has(topic));
+  return { meta: payload.openSourceMeta, topics, repositories };
+}
+
+export async function getRepository(slug) {
+  const { repository } = await fetchJson(`open-source/repositories/${slug}.json`);
+  return repository;
+}

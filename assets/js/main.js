@@ -21,6 +21,8 @@ const PAGE_CONTROLLERS = {
   'blog-post': () => import('./render-blogs.js').then((module) => module.initBlogPostPage()),
   courses: () => import('./render-courses.js').then((module) => module.initCoursesPage()),
   'course-detail': () => import('./render-courses.js').then((module) => module.initCourseDetailPage()),
+  'open-source': () => import('./render-open-source.js').then((module) => module.initOpenSourcePage()),
+  'open-source-detail': () => import('./render-open-source.js').then((module) => module.initRepositoryDetailPage()),
   contact: () => import('./render-contact.js').then((module) => module.initContactPage()),
   videos: () => import('./render-videos.js').then((module) => module.initVideosPage()),
   links: () => import('./render-links.js').then((module) => module.initLinksPage()),
