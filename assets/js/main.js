@@ -11,23 +11,7 @@ import { initThemeToggle } from './theme-toggle.js';
 import { renderChrome } from './render-navigation.js';
 import { initScrollReveal, initPageTransitions, refreshScrollReveal } from './scroll-animations.js';
 import { initAnalytics } from './analytics.js';
-
-const PAGE_CONTROLLERS = {
-  home: () => import('./render-home.js').then((module) => module.initHomePage()),
-  about: () => import('./render-about.js').then((module) => module.initAboutPage()),
-  services: () => import('./render-services.js').then((module) => module.initServicesPage()),
-  'service-detail': () => import('./render-services.js').then((module) => module.initServiceDetailPage()),
-  blogs: () => import('./render-blogs.js').then((module) => module.initBlogsPage()),
-  'blog-post': () => import('./render-blogs.js').then((module) => module.initBlogPostPage()),
-  courses: () => import('./render-courses.js').then((module) => module.initCoursesPage()),
-  'course-detail': () => import('./render-courses.js').then((module) => module.initCourseDetailPage()),
-  'open-source': () => import('./render-open-source.js').then((module) => module.initOpenSourcePage()),
-  'open-source-detail': () => import('./render-open-source.js').then((module) => module.initRepositoryDetailPage()),
-  contact: () => import('./render-contact.js').then((module) => module.initContactPage()),
-  videos: () => import('./render-videos.js').then((module) => module.initVideosPage()),
-  links: () => import('./render-links.js').then((module) => module.initLinksPage()),
-  'clear-cache': () => import('./render-clear-cache.js').then((module) => module.initClearCachePage())
-};
+import { PAGE_CONTROLLERS } from './page-controllers.js';
 
 /**
  * Content is fetched at runtime, which means opening the files directly from

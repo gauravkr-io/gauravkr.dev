@@ -154,9 +154,22 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * URL from reaching outside the data directory.
  */
 export function getSlugParam(name = 'slug') {
-  const value = new URLSearchParams(window.location.search).get(name);
+  // Built detail pages (/courses/<slug>/) carry their slug on the body. The old
+  // template pages under /pages/ still take it from the query string.
+  const value = document.body?.dataset?.slug || new URLSearchParams(window.location.search).get(name);
   if (!value || !SLUG_PATTERN.test(value) || value.length > 80) return null;
   return value;
+}
+
+/**
+ * Old links point at a shared template page, /pages/course-detail.html?slug=...
+ * Each item now has its own address, so the template forwards to it. Returns
+ * true when it has started the forward.
+ */
+export function forwardLegacyDetail(base, slug) {
+  if (!window.location.pathname.startsWith('/pages/')) return false;
+  window.location.replace(`${base}${slug}/`);
+  return true;
 }
 
 /**

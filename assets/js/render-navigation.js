@@ -18,6 +18,13 @@ const PARENT_PAGES = {
   '/pages/open-source-detail.html': '/pages/open-source.html'
 };
 
+const SECTION_PARENTS = {
+  '/blogs/': '/pages/blogs.html',
+  '/services/': '/pages/services.html',
+  '/courses/': '/pages/courses.html',
+  '/open-source/': '/pages/open-source.html'
+};
+
 /**
  * Hosts may serve /pages/about.html as /pages/about or /pages/about/, and the
  * home page as /index.html. Reduce every form to the path used in navigation.json.
@@ -31,8 +38,10 @@ function normalizePath(path) {
 
 function activePath() {
   const path = normalizePath(currentPagePath());
-  // Post pages live at /blogs/<slug>/ and share the Blogs entry.
-  if (path.startsWith('/blogs/')) return '/pages/blogs.html';
+  // Posts and detail pages live at /<section>/<slug>/ and share their list page's entry.
+  for (const [prefix, parent] of Object.entries(SECTION_PARENTS)) {
+    if (path.startsWith(prefix)) return parent;
+  }
   return PARENT_PAGES[path] ?? path;
 }
 

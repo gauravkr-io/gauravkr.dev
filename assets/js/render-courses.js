@@ -13,6 +13,7 @@ import {
   $,
   $$,
   getSlugParam,
+  forwardLegacyDetail,
   pluralise,
   setDocumentMeta
 } from './utils.js';
@@ -48,7 +49,7 @@ export function courseCard(course) {
         ${tagRow(course.technologies, { limit: 3 })}
 
         <div class="entry-card__foot">
-          <a class="link-underline stretched-link" href="/pages/course-detail.html?slug=${course.slug}">
+          <a class="link-underline stretched-link" href="/courses/${course.slug}/">
             <span>View curriculum</span>
             ${iconRaw('arrowRight', { size: 15 })}
           </a>
@@ -230,7 +231,7 @@ function courseAside(course, related) {
                 related,
                 (entry) => html`
                   <li>
-                    <a class="link-underline" href="/pages/course-detail.html?slug=${entry.slug}">
+                    <a class="link-underline" href="/courses/${entry.slug}/">
                       <span>${entry.title}</span>
                       ${iconRaw('arrowRight', { size: 14 })}
                     </a>
@@ -281,6 +282,8 @@ export async function initCourseDetailPage() {
     mount('#course-detail', emptyState('This course is not available.', { label: 'Browse all courses', href: '/pages/courses.html' }));
     return;
   }
+
+  if (forwardLegacyDetail('/courses/', slug)) return;
 
   setDocumentMeta({
     title: `${course.title} | Gaurav Kumar`,

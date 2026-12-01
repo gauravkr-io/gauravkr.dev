@@ -35,6 +35,8 @@ admin/config.yml ────┘          |
    copy index.html, pages, links, admin, assets, data, resume, _headers, _redirects
    write dist/data/blogs/posts-index.json            (the blog list reads this)
    write dist/blogs/<slug>/index.html                (one static page per post)
+   prerender every page: run the page controllers in Node and write their output into the HTML
+   write dist/{courses,services,open-source}/<slug>/index.html   (one page per item, from the detail templates)
    write dist/assets/images/og/<slug>.jpg            (1200 x 630 link preview)
    write dist/sitemap.xml, rss.xml, robots.txt
    add ?v=<hash of the CSS and JS> to every stylesheet and script address, and fail on any left out
@@ -42,6 +44,12 @@ admin/config.yml ────┘          |
 
 `validate` runs first and the build stops if it finds anything. A failed rebuild in the dev server
 leaves the last good `dist/` in place.
+
+Prerendering means a crawler reads the header, footer and page content without running a script. The
+browser still draws the same markup on load. A controller may only write to `#id` mount points that
+are empty in the page shell, or the build stops and says which one. The pages under `pages/` that end
+in `-detail.html` are templates. They are kept out of search and forward `?slug=` links to the
+per-item address.
 
 A post is published when it is visible, is not a draft, and its date is today or earlier (UTC). Held
 posts are left out of the index, the pages, the sitemap and the feed.
@@ -53,6 +61,8 @@ posts are left out of the index, the pages, the sitemap and the feed.
 | `scripts/lib/markdown.mjs` | Markdown to HTML with the site's classes, callouts, figures, diagrams |
 | `scripts/lib/posts.mjs` | Reads posts, applies the publish rules, validates each one |
 | `scripts/lib/post-page.mjs` | Builds a post page with its meta tags and Article JSON-LD |
+| `scripts/lib/prerender.mjs` | Writes each page's content into its HTML, and builds the course, service and project pages |
+| `scripts/lib/prerender-worker.mjs` | Runs the real page controllers against a stand-in document and reports what they wrote |
 | `scripts/lib/og.mjs` | Makes the 1200 x 630 JPEG preview image from a cover |
 | `scripts/lib/discovery.mjs` | Sitemap, feed and robots file |
 | `scripts/dev.mjs`, `preview.mjs` | Dev server that rebuilds on change, and the static server |

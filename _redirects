@@ -1,3 +1,12 @@
 # Old post links used a query string, which Cloudflare redirects cannot match.
 # /pages/blog-post.html?slug=... is handled by a small script on that page.
 /blogs /pages/blogs.html 302
+
+# Courses, services and open source projects each have a page at /<section>/<slug>/.
+# The section address on its own has no page, so it goes to the list.
+/courses /pages/courses.html 302
+/courses/ /pages/courses.html 302
+/services /pages/services.html 302
+/services/ /pages/services.html 302
+/open-source /pages/open-source.html 302
+/open-source/ /pages/open-source.html 302

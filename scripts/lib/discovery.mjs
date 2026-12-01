@@ -5,12 +5,13 @@
 import { escapeHtml as esc } from './markdown.mjs';
 import { postUrl } from './post-page.mjs';
 
-export function buildSitemap(site, published, navigation) {
+export function buildSitemap(site, published, navigation, details = []) {
   const pages = navigation.filter((item) => item.visible !== false).map((item) => item.path);
   pages.push('/links/');
   const unique = [...new Set(pages)];
   const entries = [
     ...unique.map((path) => `  <url><loc>${esc(site.url + (path === '/' ? '/' : path))}</loc></url>`),
+    ...details.map((page) => `  <url><loc>${esc(page.url)}</loc></url>`),
     ...published.map((post) => `  <url><loc>${esc(postUrl(site, post))}</loc><lastmod>${post.date}</lastmod></url>`)
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;

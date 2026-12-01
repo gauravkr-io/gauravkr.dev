@@ -10,6 +10,7 @@ import {
   mount,
   $,
   getSlugParam,
+  forwardLegacyDetail,
   setDocumentMeta
 } from './utils.js';
 import { icon, iconRaw } from './icons.js';
@@ -42,7 +43,7 @@ export function serviceCard(service, { lead = false } = {}) {
         ${tagRow(service.technologies, { limit: 3 })}
 
         <div class="service-card__foot">
-          <a class="link-underline stretched-link" href="/pages/service-detail.html?slug=${service.slug}">
+          <a class="link-underline stretched-link" href="/services/${service.slug}/">
             <span>Explore service</span>
             ${iconRaw('arrowRight', { size: 15 })}
           </a>
@@ -167,7 +168,7 @@ function serviceAside(service, others) {
           others,
           (other) => html`
             <li>
-              <a class="link-underline" href="/pages/service-detail.html?slug=${other.slug}">
+              <a class="link-underline" href="/services/${other.slug}/">
                 <span>${other.title}</span>
                 ${iconRaw('arrowRight', { size: 14 })}
               </a>
@@ -213,6 +214,8 @@ export async function initServiceDetailPage() {
     );
     return;
   }
+
+  if (forwardLegacyDetail('/services/', slug)) return;
 
   setDocumentMeta({
     title: `${service.title} | Gaurav Kumar`,

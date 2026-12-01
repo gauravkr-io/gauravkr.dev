@@ -4,7 +4,9 @@
  * The browser still runs plain HTML, CSS and ES modules. This script validates
  * the content, copies the site, then generates what a visitor or a crawler
  * needs to see without running any script: one page per post, link preview
- * images, the post index, and the sitemap, feed and robots files.
+ * images, the post index, the content of every page (so it reads without
+ * running a script), a page for each course, service and project, and the
+ * sitemap, feed and robots files.
  */
 import { cp, rm, rename, mkdir, writeFile, readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -16,6 +18,7 @@ import { loadPosts } from './lib/posts.mjs';
 import { renderPostPage } from './lib/post-page.mjs';
 import { buildOgImage } from './lib/og.mjs';
 import { buildSitemap, buildRobots, buildRss } from './lib/discovery.mjs';
+import { prerenderSite } from './lib/prerender.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
@@ -186,7 +189,10 @@ async function buildInto(out, { now }) {
     await buildOgImage(root, out, post);
   }
 
-  await writeFile(join(out, 'sitemap.xml'), buildSitemap(site, published, navigation));
+  // Write each page's content into its HTML, and add a page per course, service and project.
+  const details = await prerenderSite({ root, out, site, published });
+
+  await writeFile(join(out, 'sitemap.xml'), buildSitemap(site, published, navigation, details));
   await writeFile(join(out, 'rss.xml'), buildRss(site, published));
   await writeFile(join(out, 'robots.txt'), buildRobots(site));
 

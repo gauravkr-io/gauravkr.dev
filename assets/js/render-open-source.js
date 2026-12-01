@@ -13,6 +13,7 @@ import {
   $,
   $$,
   getSlugParam,
+  forwardLegacyDetail,
   setDocumentMeta
 } from './utils.js';
 import { iconRaw } from './icons.js';
@@ -77,7 +78,7 @@ export function renderRepositoryCard(repository) {
         ${tagRow(repository.technologies, { limit: 4 })}
 
         <div class="entry-card__foot">
-          <a class="link-underline stretched-link" href="/pages/open-source-detail.html?slug=${repository.slug}">
+          <a class="link-underline stretched-link" href="/open-source/${repository.slug}/">
             <span>Read the details</span>
             ${iconRaw('arrowRight', { size: 15 })}
           </a>
@@ -343,6 +344,8 @@ export async function initRepositoryDetailPage() {
     );
     return;
   }
+
+  if (forwardLegacyDetail('/open-source/', slug)) return;
 
   setDocumentMeta({
     title: `${repository.title} | Gaurav Kumar`,
