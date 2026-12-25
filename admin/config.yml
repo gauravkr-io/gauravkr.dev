@@ -50,14 +50,14 @@ collections:
       - label: Category
         name: category
         widget: select
-        options: [E-Commerce, Backend, System Design, Performance, AI Engineering]
+        options: [SFCC, E-Commerce, Backend, System Design, Performance, AI Engineering]
         hint: 'Must match a category in Site settings, Blog page text. Add new ones there first.'
       - label: Extra categories
         name: extraCategories
         widget: select
         multiple: true
         required: false
-        options: [E-Commerce, Backend, System Design, Performance, AI Engineering]
+        options: [SFCC, E-Commerce, Backend, System Design, Performance, AI Engineering]
         hint: 'Only if the post should also show under other filters.'
       - { label: Tags, name: tags, widget: list, hint: 'At least one.' }
       - { label: Date, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', picker_utc: true, hint: 'A date in the future keeps the post off the live site until that day.' }

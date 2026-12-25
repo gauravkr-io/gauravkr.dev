@@ -3,10 +3,10 @@ title: "Set Up the Salesforce B2C CLI and MCP Server for Claude Code"
 subtitle: "One API client, two config files and one plugin. Then your coding agent can read your sandbox, and only change what you allow."
 summary: "A step by step guide to connecting the Salesforce B2C CLI and MCP server to Claude Code, Cursor, Copilot, Codex and Gemini, with diagrams, safe defaults and fixes for common errors."
 category: "E-Commerce"
-extraCategories: ["AI Engineering"]
+extraCategories: ["SFCC", "AI Engineering"]
 tags: ["SFCC", "MCP", "Claude Code", "SCAPI", "Developer Tools"]
 date: "2026-12-25"
-coverImage: "/assets/images/blogs/b2c-cli-mcp-setup.webp"
+coverImage: "/assets/images/blogs/b2c-cli-mcp-setup.webp?v=2"
 author: "Gaurav Kumar"
 featured: true
 visible: true
