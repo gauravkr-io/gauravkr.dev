@@ -197,6 +197,35 @@ function initCopyLink() {
   });
 }
 
+/** Added in the browser, because the button does nothing without JavaScript. */
+function initCodeCopy() {
+  for (const block of document.querySelectorAll('.code-block')) {
+    const code = block.querySelector('pre code');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-block__copy';
+    button.setAttribute('aria-live', 'polite');
+    button.textContent = 'Copy';
+
+    let timer;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent.trimEnd());
+        button.textContent = 'Copied';
+      } catch {
+        window.getSelection().selectAllChildren(code);
+        button.textContent = 'Selected, copy it now';
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = 'Copy';
+      }, 2600);
+    });
+
+    block.querySelector('.code-block__head').append(button);
+  }
+}
+
 /* -------------------------------------------------------------------------
    Post page
    ------------------------------------------------------------------------- */
@@ -207,6 +236,7 @@ export async function initBlogPostPage() {
     refreshScrollReveal();
     initTocSpy();
     initCopyLink();
+    initCodeCopy();
     await initMermaid();
     return;
   }

@@ -186,9 +186,11 @@ code, pre, kbd, samp {
   font-size: 0.9em;
 }
 
+/* Fixed colours, because code blocks and covers stay dark in the light theme */
 ::selection {
-  background-color: var(--accent-soft);
-  color: var(--text-strong);
+  background-color: #5B35E8;
+  color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
 }
 
 :focus-visible {

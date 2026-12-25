@@ -1948,6 +1948,28 @@ body.is-nav-open {
   color: #7C8798;
 }
 
+.code-block__copy {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid #3A4266;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: #D7DEE8;
+  cursor: pointer;
+}
+
+.code-block__copy:hover {
+  border-color: #A596FF;
+  color: #FFFFFF;
+}
+
+/* The block is dark in both themes, so the ring cannot use the theme accent */
+.code-block__copy:focus-visible {
+  outline-color: #A596FF;
+}
+
 .code-block pre {
   margin: 0;
   padding: var(--space-5);
