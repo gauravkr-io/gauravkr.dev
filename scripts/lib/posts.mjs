@@ -120,6 +120,15 @@ export async function loadPosts(root, { now = new Date() } = {}) {
       fail(`unknown category "${data.category}". Known categories: ${categories.join(', ')}. Add new ones to data/blogs/blogs-meta.json`);
     }
 
+    const extraCategories = data.extraCategories ?? [];
+    if (!Array.isArray(extraCategories)) fail('"extraCategories" must be a list of categories');
+    else {
+      for (const name of extraCategories) {
+        if (categories && !categories.includes(name)) fail(`unknown category "${name}" in "extraCategories". Known categories: ${categories.join(', ')}`);
+      }
+      if (new Set([data.category, ...extraCategories]).size !== extraCategories.length + 1) fail('"extraCategories" repeats a category');
+    }
+
     for (const flag of ['featured', 'visible', 'draft']) {
       if (data[flag] !== undefined && typeof data[flag] !== 'boolean') fail(`"${flag}" must be true or false`);
     }
@@ -158,6 +167,7 @@ export async function loadPosts(root, { now = new Date() } = {}) {
       subtitle: data.subtitle ?? '',
       summary: data.summary,
       category: data.category,
+      extraCategories: Array.isArray(extraCategories) ? extraCategories : [],
       tags: Array.isArray(data.tags) ? data.tags : [],
       date,
       readingTime: typeof data.readingTime === 'string' ? data.readingTime : `${Math.max(1, Math.round(wordCount(body) / 200))} min read`,

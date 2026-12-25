@@ -169,6 +169,7 @@ async function buildInto(out, { now }) {
       title: post.title,
       summary: post.summary,
       category: post.category,
+      extraCategories: post.extraCategories,
       tags: post.tags,
       date: post.date,
       readingTime: post.readingTime,

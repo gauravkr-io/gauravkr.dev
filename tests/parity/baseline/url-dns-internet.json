@@ -267,7 +267,8 @@
   ],
   "related": [],
   "postNav": [
-    "Previous Your checkout needs idempotency keys"
+    "Previous Your checkout needs idempotency keys",
+    "Next Set Up the Salesforce B2C CLI and MCP Server for Claude Code"
   ],
   "cover": "/assets/images/blogs/url-dns-internet/cover.webp"
 }

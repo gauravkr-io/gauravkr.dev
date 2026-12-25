@@ -92,13 +92,13 @@ export async function checkAdmin(root = defaultRoot) {
         }
       }
     }
-    const select = posts.fields.find((f) => f.name === 'category');
     try {
       const meta = JSON.parse(await readFile(join(root, 'data/blogs/blogs-meta.json'), 'utf8'));
       const wanted = meta.categories.filter((c) => c !== 'All');
-      const have = select?.options ?? [];
-      if (JSON.stringify([...wanted].sort()) !== JSON.stringify([...have].sort())) {
-        problems.push(`admin/config.yml: the category list (${have.join(', ')}) differs from data/blogs/blogs-meta.json (${wanted.join(', ')})`);
+      for (const field of ['category', 'extraCategories']) {
+        const have = posts.fields.find((f) => f.name === field)?.options ?? [];
+        if (JSON.stringify([...wanted].sort()) === JSON.stringify([...have].sort())) continue;
+        problems.push(`admin/config.yml: the ${field} list (${have.join(', ')}) differs from data/blogs/blogs-meta.json (${wanted.join(', ')})`);
       }
     } catch {
       // blogs-meta problems are reported by the main validator

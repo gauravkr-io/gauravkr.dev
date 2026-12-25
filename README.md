@@ -107,7 +107,7 @@ More text, with `inline code` and **bold**.
 - **Category** must be one of the names in `data/blogs/blogs-meta.json`.
 - **Cover image** is any image inside the site. A link preview image of 1200 by 630 is made from it
   automatically, because LinkedIn, WhatsApp and Instagram do not draw SVG.
-- **Optional fields.** `slug` (the file name is used when it is left out), `readingTime` (worked out
+- **Optional fields.** `extraCategories: ["AI Engineering"]` to show the post under more than one filter, `slug` (the file name is used when it is left out), `readingTime` (worked out
   from the word count when it is left out) and `toc: false` to hide the table of contents.
 - **Start body headings at `##`.** The title comes from the front matter.
 

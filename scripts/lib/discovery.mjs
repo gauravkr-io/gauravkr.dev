@@ -41,7 +41,7 @@ export function buildRss(site, published) {
       `      <guid isPermaLink="true">${esc(url)}</guid>`,
       `      <pubDate>${when}</pubDate>`,
       `      <description>${esc(post.summary)}</description>`,
-      ...[...new Set([post.category, ...post.tags])].map((name) => `      <category>${esc(name)}</category>`),
+      ...[...new Set([post.category, ...post.extraCategories, ...post.tags])].map((name) => `      <category>${esc(name)}</category>`),
       '    </item>'
     ].join('\n');
   });

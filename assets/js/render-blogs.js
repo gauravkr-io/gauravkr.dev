@@ -27,8 +27,9 @@ import { refreshScrollReveal, initTocSpy } from './scroll-animations.js';
    ------------------------------------------------------------------------- */
 
 export function blogCard(post) {
+  const categories = [post.category, ...(post.extraCategories ?? [])];
   return html`
-    <li class="entry-card bracketed" data-reveal data-category="${post.category}">
+    <li class="entry-card bracketed" data-reveal data-category="${categories.join('|')}">
       <div class="entry-card__media">
         <img
           src="${post.coverImage}"
@@ -38,7 +39,7 @@ export function blogCard(post) {
           width="1200"
           height="675"
         />
-        <span class="entry-card__badge"><span class="chip chip--accent chip--status">${post.category}</span></span>
+        <span class="entry-card__badge">${mapTo(categories, (name) => html`<span class="chip chip--accent chip--status">${name}</span>`)}</span>
       </div>
 
       <div class="entry-card__body">
@@ -108,7 +109,7 @@ function initFilters(listSelector, emptySelector) {
 
     let visible = 0;
     $$('[data-category]', list).forEach((card) => {
-      const matches = selected === 'All' || card.dataset.category === selected;
+      const matches = selected === 'All' || card.dataset.category.split('|').includes(selected);
       card.hidden = !matches;
       if (matches) visible += 1;
     });

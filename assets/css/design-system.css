@@ -629,6 +629,12 @@ html.no-js [data-reveal] {
     scroll-behavior: auto !important;
   }
 
+  /* Mermaid measures labels as it draws. Even a 0.01ms transition gives it the wrong size. */
+  .mermaid,
+  .mermaid * {
+    transition: none !important;
+  }
+
   [data-reveal] {
     opacity: 1;
     transform: none;

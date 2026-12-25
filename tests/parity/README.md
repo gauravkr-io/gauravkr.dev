@@ -12,3 +12,5 @@ its baseline file to match, and note the change here.
 
 - `url-dns-internet`: three semicolons in the prose were replaced with full stops
   or a comma, to follow the site's writing rules. No other words changed.
+- `url-dns-internet`: it is no longer the newest post, so its page now has a Next
+  link to `b2c-cli-mcp-setup`.
