@@ -21,7 +21,8 @@ export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]);
 }
 
-const RAW = Symbol('raw');
+// Shared across module copies, because a browser can briefly hold two versions of this file after a deploy.
+const RAW = Symbol.for('gauravkr.raw');
 
 /**
  * Wraps a string as trusted markup.
