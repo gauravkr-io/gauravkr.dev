@@ -2690,7 +2690,7 @@ select.field__control {
   }
 }
 
-@media (min-width: 62rem) {
+@media (min-width: 64rem) {
   .site-nav {
     display: block;
   }

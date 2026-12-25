@@ -287,7 +287,7 @@ function initMobileNav() {
 
   // The desktop breakpoint hides the panel, so leaving the body locked would
   // strand the page in a non-scrolling state after a resize.
-  window.matchMedia('(min-width: 62rem)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
     if (event.matches) setOpen(false);
   });
 }

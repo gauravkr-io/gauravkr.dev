@@ -38,7 +38,7 @@ function taglineMarkup(tagline) {
 }
 
 function heroMarkup(hero, site) {
-  const image = site.profileImage;
+  const image = hero.portrait;
   const tech = hero.floatingTech ?? [];
 
   return html`
@@ -80,10 +80,9 @@ function heroMarkup(hero, site) {
                 srcset="${image.srcset}"
                 sizes="(min-width: 64rem) 34vw, min(24rem, 82vw)"
                 alt="${image.alt}"
-                width="941"
-                height="941"
+                width="800"
+                height="800"
                 fetchpriority="high"
-                decoding="async"
               />
             </div>
           </div>
