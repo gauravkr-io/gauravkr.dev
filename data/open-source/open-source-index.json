@@ -42,6 +42,35 @@
       "featured": true,
       "visible": true,
       "order": 1
+    },
+    {
+      "slug": "glasscraft",
+      "title": "Glasscraft",
+      "subtitle": "Glassmorphism website templates and a builder",
+      "summary": "Twenty-three glass layouts for shops, portfolios and businesses, with light and dark mode and a live design studio. The finished site is plain HTML, CSS and JavaScript.",
+      "topic": "Templates",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "Agent Skills",
+        "Claude Code",
+        "Codex",
+        "Gemini CLI"
+      ],
+      "badges": [
+        "23 layouts",
+        "Light and dark",
+        "Zero dependencies"
+      ],
+      "version": "1.0.1",
+      "status": "Released",
+      "repoUrl": "https://github.com/gauravkr-io/glassmorphism-website-templates",
+      "coverImage": "/assets/images/open-source/glasscraft.webp",
+      "featured": true,
+      "visible": true,
+      "order": 2
     }
   ]
 }

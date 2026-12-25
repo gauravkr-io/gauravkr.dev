@@ -193,7 +193,7 @@ collections:
         label: Cartridge Compass detail page
         file: data/open-source/repositories/cartridge-compass.json
         format: json
-        fields:
+        fields: &repository-detail
           - label: Repository
             name: repository
             widget: object
@@ -246,6 +246,12 @@ collections:
                   - { label: Text, name: text, widget: text }
                   - { label: Button label, name: buttonLabel, widget: string }
                   - { label: Address, name: url, widget: string }
+
+      - name: glasscraft
+        label: Glasscraft detail page
+        file: data/open-source/repositories/glasscraft.json
+        format: json
+        fields: *repository-detail
 
   # ------------------------------------------------------------ Site settings
   - name: settings

@@ -1,0 +1,91 @@
+{
+  "repository": {
+    "slug": "glasscraft",
+    "title": "Glasscraft",
+    "subtitle": "Glassmorphism website templates and a builder",
+    "summary": "Twenty-three glass layouts for shops, portfolios and businesses, with light and dark mode and a live design studio. The finished site is plain HTML, CSS and JavaScript.",
+    "overview": [
+      "Glasscraft is a set of glass website templates with a small builder behind them. You choose a layout, write your content in one file, and get a finished site you can upload to any static host.",
+      "Layout and content stay separate, so any of the 23 layouts can wear any content. You can change the layout later and keep your words, pages and products. It also works as a set of skills, so an AI coding agent can plan and build the site with you."
+    ],
+    "topic": "Templates",
+    "status": "Released",
+    "version": "1.0.1",
+    "repoUrl": "https://github.com/gauravkr-io/glassmorphism-website-templates",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js",
+      "Agent Skills",
+      "Claude Code",
+      "Codex",
+      "Gemini CLI"
+    ],
+    "coverImage": "/assets/images/open-source/glasscraft.webp",
+    "visible": true,
+    "problem": {
+      "title": "Where glass designs usually go wrong",
+      "intro": "Glass looks good in a mockup and is easy to get wrong on a real site. The common problems are:",
+      "items": [
+        "Text that becomes hard to read when the background behind the glass changes",
+        "A navigation bar that is either too clear or too solid, with no way to adjust it",
+        "Dark mode added at the end, with colours that were never tested",
+        "Templates that tie the words to the layout, so a new look means starting again",
+        "A long list of packages to install before the first page appears"
+      ]
+    },
+    "capabilities": {
+      "title": "What is in the box",
+      "items": [
+        {
+          "title": "23 layouts",
+          "description": "Compositions for shops, portfolios, businesses and events, all adapted to phones."
+        },
+        {
+          "title": "Live design studio",
+          "description": "Change the layout, colours, blur and opacity in the browser, then save to your site."
+        },
+        {
+          "title": "Adjustable glass",
+          "description": "Set the navigation from clear to solid, and let visitors adjust it too."
+        },
+        {
+          "title": "Ready-made sections",
+          "description": "20 section types, 185 icons and 43 illustrations that recolour with the theme."
+        },
+        {
+          "title": "Built-in checks",
+          "description": "One command tests contrast, links, images and headings before you publish."
+        },
+        {
+          "title": "Agent skills",
+          "description": "Three skills to build a site, create a new glass style, or review a glass interface."
+        }
+      ]
+    },
+    "commandHighlight": "The start command asks seven short questions, then creates a complete site for you to edit.",
+    "compatibility": {
+      "title": "Works with",
+      "items": [
+        "Claude Code",
+        "Codex",
+        "Gemini CLI",
+        "GitHub Copilot",
+        "Cursor",
+        "OpenCode"
+      ]
+    },
+    "guarantees": [
+      "Zero dependencies, only Node 20 or newer",
+      "Plain HTML, CSS and JavaScript output",
+      "MIT licensed, including paid and client work"
+    ],
+    "callToAction": {
+      "headline": "Build your own glass website",
+      "text": "The repository has live demos of every layout and a beginner guide. Tell me what you make with it.",
+      "buttonLabel": "View on GitHub",
+      "url": "https://github.com/gauravkr-io/glassmorphism-website-templates"
+    }
+  }
+}
