@@ -1,7 +1,7 @@
 ---
 title: "Set Up the Salesforce B2C CLI and MCP Server for Coding Agents"
 subtitle: "One API client, two config files and one MCP server. Then your coding agent can read your sandbox, and only change what you allow."
-summary: "A step by step guide to connecting the Salesforce B2C CLI and MCP server to Claude Code, Grok Build (formerly Cursor), Copilot, Codex and Antigravity, with diagrams, safe defaults and fixes for common errors."
+summary: "A step by step guide to connecting the Salesforce B2C CLI and MCP server to Claude Code, Grok Build (formerly Cursor), Copilot, Codex and Antigravity, with diagrams, safe defaults, job and log commands and fixes for common errors."
 category: "E-Commerce"
 extraCategories: ["SFCC", "AI Engineering"]
 tags: ["SFCC", "MCP", "Coding Agents", "Claude Code", "SCAPI", "Developer Tools"]
@@ -462,19 +462,154 @@ A change also needs a matching write scope from Step 2. Safety Mode never grants
 It checks supported B2C requests. It does not cover every local file change, debugger action or other tool the agent can use. Keep production credentials out of this setup, and keep your agent's own approval prompts on.
 :::
 
-## Step 8: Put the agent to work
+## Step 8: Check jobs and fetch logs
 
-These prompts suit a read-only setup. Each one names the limit as well as the task.
+You can do all of this from the terminal or ask your agent. Every command in this step only reads, apart from starting a job at the end.
 
-**Investigate a job**
+| To do this | You need |
+| --- | --- |
+| List and follow job runs | The `sfcc.jobs` scope |
+| Read the log of a job | The `sfcc.jobs` scope and WebDAV access |
+| Read instance logs | WebDAV access only |
+| Start a job | The `sfcc.jobs.rw` scope and a safety rule that allows it |
+
+The access key in your `dw.json` provides the WebDAV access. This is the usual path when a job misbehaves:
+
+```mermaid
+flowchart TB
+    A[b2c job search] --> Q{What is the status?}
+    Q -->|RUNNING or PENDING| W[b2c job wait]
+    Q -->|ERROR| L[b2c job log --failed]
+    Q -->|OK| OK[Nothing to fix]
+    W -->|finished| A
+    L --> G[b2c logs get]
+    G --> F[Find the cause]
+    classDef focus fill:#5B3BD6,stroke:#C9BFFF,color:#FFFFFF
+    classDef good fill:#12715B,stroke:#7CF0C0,color:#FFFFFF
+    classDef bad fill:#8A2747,stroke:#FF9DB5,color:#FFFFFF
+    class A focus
+    class OK,F good
+    class L bad
+```
+
+### See which jobs are running
+
+```bash
+# Jobs that are running or waiting to start
+b2c job search --status RUNNING,PENDING
+
+# Recent failures
+b2c job search --status ERROR --count 10
+
+# The history of one job
+b2c job search --job-id <job-id>
+```
+
+The table shows the execution ID, job ID, status and start time. Copy the execution ID to follow one run until it ends:
+
+```bash
+b2c job wait <job-id> <execution-id> --timeout 600
+```
+
+The timeout is in seconds. Stopping this command does not stop the job.
+
+### Read the log of a job
+
+```bash
+# The latest run that has a log
+b2c job log <job-id>
+
+# The latest failed run
+b2c job log <job-id> --failed
+
+# One exact run, saved to a file
+b2c job log <job-id> <execution-id> > job.log
+```
+
+Some runs do not write a log, and the command skips those when it looks for the latest one.
+
+### Fetch the instance logs
+
+`b2c logs get` returns the latest 20 entries from the `error` and `customerror` logs. Narrow it down with filters:
+
+```bash
+# Errors from the last hour
+b2c logs get --since 1h --level ERROR
+
+# Entries that mention a word, such as a class or an order number
+b2c logs get --since 2h --search "OrderMgr"
+
+# Your own custom loggers
+b2c logs get --filter custom- --count 50
+
+# The log files on the sandbox
+b2c logs list
+```
+
+To watch new entries while you reproduce a problem, run this and press Ctrl+C to stop:
+
+```bash
+b2c logs tail
+```
+
+An agent should use `b2c logs get`, because `b2c logs tail` keeps running until someone stops it. The [job commands](https://salesforcecommercecloud.github.io/b2c-developer-tooling/cli/jobs.html) and [log commands](https://salesforcecommercecloud.github.io/b2c-developer-tooling/cli/logs.html) pages list every option.
+
+### Ask your agent instead
+
+The MCP server has its own tools for job history and logs, so plain questions work.
+
+**See what is running**
+
+```text
+Which jobs are running or waiting on my sandbox right now?
+Show the job ID, the start time and how long each has been running.
+Do not start, stop or change any job.
+```
+
+**Investigate a failed job**
 
 ```text
 Look at job runs from the last 24 hours on my sandbox.
 List the failures, the step that failed and the likely cause.
+Quote the log lines that support your answer.
 Do not run or change any job.
 ```
 
-This needs the jobs scope. Reading the log files also needs WebDAV access.
+**Watch the logs while you test**
+
+```text
+Watch my sandbox error logs while I reproduce a checkout problem.
+Tell me when a new error appears and which file it comes from.
+```
+
+:::warning Logs can contain personal data
+Logs can hold customer details, session IDs or secrets. Whatever the agent reads goes to its provider. Stay on a sandbox, ask for a short time range, and delete saved log files when you are done.
+:::
+
+### Start a job again
+
+`READ_ONLY` blocks this on purpose. Once you know why the job failed, add the write scope from Step 2 and a rule for that one job in `dw.json`:
+
+```json
+"safety": {
+  "level": "READ_ONLY",
+  "rules": [
+    { "job": "<job-id>", "action": "confirm" }
+  ]
+}
+```
+
+Then start it from your terminal. The rule makes the CLI ask you to confirm before the job starts:
+
+```bash
+b2c job run <job-id> --wait
+```
+
+If the job fails, the command prints its log. Check what the last run already changed before you start an import or a price update again.
+
+## Step 9: Put the agent to work
+
+These prompts also suit a read-only setup. Each one names the limit as well as the task.
 
 **Check what is deployed**
 
@@ -527,6 +662,7 @@ If you upload cartridges from VS Code with [Prophet](https://marketplace.visuals
 | `DwJsonSource values ignored` | `SFCC_SERVER` differs from the `dw.json` hostname | Remove `SFCC_SERVER` |
 | `spawn npx ENOENT` | The agent cannot find Node.js | Start the editor from a terminal, or use the full path to `npx` |
 | The agent uses the wrong project | It started in another folder | Start it in the project root and name the project in your prompt |
+| Jobs list, but the job log fails | The user has no WebDAV access to the logs folder | Check the access key, and the `WebDAV_Transfer_Files` permission in Business Manager |
 | A change is blocked | Safety Mode is working | Add a narrow rule if the change is intended |
 
 ### The invalid tenant scope error in detail
