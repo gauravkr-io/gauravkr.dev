@@ -154,6 +154,11 @@ img {
   height: auto;
 }
 
+/* Without this, a component's own display value (such as .entry-card) overrides the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: inherit;
   text-decoration: none;
