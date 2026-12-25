@@ -929,11 +929,26 @@ body.is-nav-open {
 }
 
 /* The whole card is clickable, with the visible link as the accessible target */
-.stretched-link::after {
+.stretched-link {
+  position: static;
+}
+
+.stretched-link::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
+}
+
+/* .link-underline draws its line in ::after, which would stretch across the card */
+.stretched-link::after {
+  content: none;
+}
+
+.stretched-link:hover span,
+.stretched-link:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* --------------------------------------------------------------------------
