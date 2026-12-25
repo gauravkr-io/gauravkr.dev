@@ -1,12 +1,12 @@
 ---
-title: "Set Up the Salesforce B2C CLI and MCP Server for Claude Code"
-subtitle: "One API client, two config files and one plugin. Then your coding agent can read your sandbox, and only change what you allow."
-summary: "A step by step guide to connecting the Salesforce B2C CLI and MCP server to Claude Code, Cursor, Copilot, Codex and Gemini, with diagrams, safe defaults and fixes for common errors."
+title: "Set Up the Salesforce B2C CLI and MCP Server for Coding Agents"
+subtitle: "One API client, two config files and one MCP server. Then your coding agent can read your sandbox, and only change what you allow."
+summary: "A step by step guide to connecting the Salesforce B2C CLI and MCP server to Claude Code, Grok Build (formerly Cursor), Copilot, Codex and Antigravity, with diagrams, safe defaults and fixes for common errors."
 category: "E-Commerce"
 extraCategories: ["SFCC", "AI Engineering"]
-tags: ["SFCC", "MCP", "Claude Code", "SCAPI", "Developer Tools"]
+tags: ["SFCC", "MCP", "Coding Agents", "Claude Code", "SCAPI", "Developer Tools"]
 date: "2026-12-25"
-coverImage: "/assets/images/blogs/b2c-cli-mcp-setup.webp?v=2"
+coverImage: "/assets/images/blogs/b2c-cli-mcp-setup.webp?v=4"
 author: "Gaurav Kumar"
 featured: true
 visible: true
@@ -18,10 +18,10 @@ A coding agent can write a controller without ever seeing your sandbox. It canno
 
 Salesforce provides two tools for this. The **B2C CLI** (`b2c`) runs commerce operations from a terminal. The **B2C MCP server** offers similar operations to an AI assistant as tools it can call. MCP stands for [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro), an open standard for connecting assistants to outside systems.
 
-This guide sets up both against one development sandbox. The main path uses Claude Code, and [Step 6](#step-6-connect-cursor-copilot-codex-or-gemini) covers the other agents.
+This guide sets up both against one development sandbox. It works with Claude Code, Grok Build (formerly Cursor), GitHub Copilot, Codex, Antigravity and other agents. Most steps are the same for all of them, and only [Step 5](#step-5-connect-your-coding-agent) depends on which one you use.
 
 :::note Versions and placeholders
-The commands were checked on 25 December 2026 against B2C CLI 2.19.0 and B2C MCP 3.20.0. Every ID, hostname and secret below is a placeholder. Replace `abcd_001` and `abcd-001` with your own sandbox values.
+The commands were checked on 25 December 2026 against B2C CLI 2.19.0 and B2C MCP 3.20.0. The agent steps follow each vendor's documentation on the same date. Every ID, hostname and secret below is a placeholder. Replace `abcd_001` and `abcd-001` with your own sandbox values.
 :::
 
 ## How the pieces connect
@@ -30,7 +30,7 @@ Both tools read the same two files from your project folder. Set the files up on
 
 ```mermaid
 flowchart TB
-    You([You]) -->|ask| Agent[Claude Code or another agent]
+    You([You]) -->|ask| Agent[Your coding agent]
     You -->|type commands| CLI[B2C CLI]
     Agent --> MCP[B2C MCP server]
     FILES[.env and dw.json] -. settings .-> MCP
@@ -55,7 +55,7 @@ Three kinds of credential appear in this setup. Mixing them up causes many of th
 - **A sandbox** and the Business Manager hostname you sign in to. Do not use a storefront hostname.
 - **An Account Manager administrator** who can create an API client for you.
 - **Your short code and organization ID.** In Business Manager, open Administration > Site Development > Salesforce Commerce API Settings. Salesforce explains both in [Base URL and Request Formation](https://developer.salesforce.com/docs/commerce/commerce-api/guide/base-url.html).
-- **A coding agent**, such as Claude Code.
+- **A coding agent**, such as Claude Code, Grok Build, GitHub Copilot, Codex or Antigravity CLI.
 
 The tenant ID is the organization ID without its `f_ecom_` prefix. For `f_ecom_abcd_001`, it is `abcd_001`. The hostname uses a hyphen instead, as in `abcd-001`.
 
@@ -107,9 +107,10 @@ flowchart TB
 | Access token format | JWT |
 | Status | Enabled |
 
-Two details are easy to get wrong:
+Three details are easy to get wrong:
 
 - **The auth method.** Salesforce's [Admin API guide](https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization-for-admin-apis.html) selects `client_secret_post`, while the [CLI guide](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/authentication.html) recommends `client_secret_basic`, which the CLI uses by default. If your client already uses `client_secret_post`, set `client-auth-method` to `body` in `dw.json`.
+- **The redirect URL.** The Admin API guide also adds `http://localhost:8080`. This setup signs in with the ID and secret, so the CLI does not need it.
 - **The role name.** `SALESFORCE_COMMERCE_API` is a role. Do not add it to the scope list.
 
 ### Choose the smallest set of scopes
@@ -207,7 +208,7 @@ flowchart TB
 
 This is a short version of the [official order](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/configuration.html). Two rules prevent confusing failures:
 
-- **Do not set `SFCC_SERVER` in `.env`.** If it differs from the hostname in `dw.json`, the CLI ignores the other `dw.json` values to protect you from using the wrong credentials.
+- **Do not set `SFCC_SERVER` in `.env` with this setup.** The hostname already lives in `dw.json`. If the two differ, the CLI ignores the other `dw.json` values to protect you from using the wrong credentials.
 - **Keep each pair together.** The client ID and its secret must come from the same source. So must the WebDAV username and password.
 
 ## Step 4: Verify from the terminal first
@@ -244,7 +245,26 @@ flowchart TB
 It prints a live access token, which would then sit in the conversation. Run it in your own terminal.
 :::
 
-## Step 5: Connect Claude Code
+## Step 5: Connect your coding agent
+
+Steps 1 to 4 are the same for every agent. Only the way you register the server changes, so follow the section for the one you use.
+
+```mermaid
+flowchart LR
+    CC[Claude Code] --> M[B2C MCP server]
+    CU[Grok Build, formerly Cursor] --> M
+    CO[GitHub Copilot] --> M
+    CX[Codex] --> M
+    G[Antigravity or Gemini CLI] --> M
+    M --> P[Same .env and dw.json]
+    P --> S[(Your sandbox)]
+    classDef focus fill:#5B3BD6,stroke:#C9BFFF,color:#FFFFFF
+    class M focus
+```
+
+Choose one method per agent, either the plugin or the manual setup. With both, the tools appear twice. Start a new session from the project root afterwards.
+
+### Claude Code
 
 The plugin is the route Salesforce recommends. Run this in your terminal:
 
@@ -253,22 +273,94 @@ claude plugin marketplace add SalesforceCommerceCloud/b2c-developer-tooling
 claude plugin install b2c-dx-mcp@b2c-developer-tooling
 ```
 
-To add the server without the plugin, use this command instead. Choose one method, or the tools will appear twice.
+To add the server without the plugin, use this command instead:
 
 ```bash
 claude mcp add --transport stdio --scope user b2c-dx-mcp -- npx -y @salesforce/b2c-dx-mcp@latest
 ```
 
-Next, start a new session from the project root:
+The [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp) explains the scopes and status messages.
 
-```bash
-cd "<project-root>"
-claude
+### Grok Build (formerly Cursor)
+
+Cursor [became Grok Build](https://grok.com/news/cursor-is-now-grok-build) on 30 November 2026. The project file is still `.cursor/mcp.json`. Add this to it, then reload the server. See the [Grok Build MCP documentation](https://docs.grok.com/build/agents-window/mcp).
+
+```json
+{
+  "mcpServers": {
+    "b2c-dx-mcp": {
+      "command": "npx",
+      "args": ["-y", "@salesforce/b2c-dx-mcp@latest"]
+    }
+  }
+}
 ```
 
-Type `/mcp` and check that the B2C server is connected. The [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp) explains the scopes and status messages.
+### GitHub Copilot in VS Code
+
+Open the Command Palette and run **Chat: Install Plugin from Source**. Enter `SalesforceCommerceCloud/b2c-developer-tooling`, then select `b2c-dx-mcp`.
+
+To set it up by hand, add this to `~/.copilot/mcp-config.json`. Older guides use `.vscode/mcp.json`, but the [VS Code MCP reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) now advises against that file for new Copilot setups.
+
+```json
+{
+  "mcpServers": {
+    "b2c-dx-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@salesforce/b2c-dx-mcp@latest"],
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+### Codex
+
+```bash
+codex plugin marketplace add SalesforceCommerceCloud/b2c-developer-tooling
+codex plugin add b2c-dx-mcp@b2c-developer-tooling
+```
+
+To add the server without the plugin, use this command instead:
+
+```bash
+codex mcp add b2c-dx-mcp -- npx -y @salesforce/b2c-dx-mcp@latest
+```
+
+See the [Codex MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
+
+### Antigravity CLI and Gemini CLI
+
+Google replaced Gemini CLI with Antigravity CLI for unpaid and Google One users on 18 June 2026. If that includes you, use Antigravity:
+
+```bash
+agy mcp add b2c-dx-mcp -- npx -y @salesforce/b2c-dx-mcp@latest
+```
+
+Salesforce does not list Antigravity yet. This is its standard command for a local server, described in the [Antigravity MCP documentation](https://antigravity.google/docs/mcp/).
+
+If you still have Gemini CLI, use this command from the Salesforce guide. See the [Gemini CLI MCP documentation](https://geminicli.com/docs/tools/mcp-server/).
+
+```bash
+gemini mcp add --scope user b2c-dx-mcp -- npx -y @salesforce/b2c-dx-mcp@latest
+```
+
+### Any other agent
+
+If your agent supports local MCP servers, add one that uses stdio, with the command `npx` and the arguments `-y @salesforce/b2c-dx-mcp@latest`. The [B2C MCP page](https://salesforcecommercecloud.github.io/b2c-developer-tooling/mcp/) covers Copilot CLI, OpenCode, Windsurf, Cline, JetBrains, Zed, Windows and more.
+
+### Do you need the skills too?
+
+Salesforce also publishes [agent skills](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/agent-skills.html) that teach an assistant controllers, ISML, jobs and CLI workflows. The MCP server already gives access to the main collections, so no separate install is needed.
+
+## Step 6: Check the connection and protect your secrets
+
+First, check that the B2C server is connected. In Claude Code, Codex, Antigravity CLI and Gemini CLI, type `/mcp`. In VS Code, run **MCP: List Servers** from the Command Palette. In Grok Build, open the Customize page.
 
 ### Ask a safe first question
+
+This prompt works in any agent:
 
 ```text
 Check the B2C configuration for this project without revealing secrets.
@@ -281,7 +373,7 @@ Confirm that the hostname in the answer is your sandbox. This is what happens be
 ```mermaid
 sequenceDiagram
     participant Y as You
-    participant C as Claude Code
+    participant C as Your agent
     participant M as MCP server
     participant S as Sandbox
     Y->>C: Check my configuration
@@ -297,9 +389,20 @@ sequenceDiagram
     C-->>Y: Answer
 ```
 
-### Keep Claude out of the secret files
+### Keep the agent out of the secret files
 
-The MCP server reads `.env` for itself, so Claude never needs to open it. Add this to `.claude/settings.json` in the project:
+The MCP server reads `.env` for itself, so your agent never needs to open it. Each agent has its own way to block the two files:
+
+| Agent | How to block `.env` and `dw.json` |
+| --- | --- |
+| Claude Code | Add the `Read` deny rules below |
+| Grok Build | The Agents Window skips files in `.gitignore`, so Step 3 covers it. You can also list both in [`.cursorignore`](https://docs.grok.com/build/agents-window/reference/ignore-file). The Terminal UI does not read that file |
+| GitHub Copilot | An administrator can set [content exclusion](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion) on Business and Enterprise plans |
+| Codex | Set both files to `deny` in a [permission profile](https://learn.chatgpt.com/docs/permissions). This feature is in beta |
+| Antigravity CLI | Add `read_file` deny rules with the full path of each file to its [permissions](https://antigravity.google/docs/permissions/) |
+| Gemini CLI | List both files in [`.geminiignore`](https://geminicli.com/docs/cli/gemini-ignore/), then restart it |
+
+For Claude Code, add this to `.claude/settings.json` in the project. If the file already exists, merge the rules into it.
 
 ```json
 {
@@ -313,80 +416,7 @@ The MCP server reads `.env` for itself, so Claude never needs to open it. Add th
 }
 ```
 
-If the file already exists, merge the rules into it. They block Claude's file tools, but they are not complete isolation from shell commands. For a firmer boundary, read about [permissions and sandboxing](https://code.claude.com/docs/en/permissions).
-
-### Do you need the skills too?
-
-Salesforce also publishes [agent skills](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/agent-skills.html) that teach an assistant controllers, ISML, jobs and CLI workflows. The MCP server already gives access to the main collections, so no separate install is needed. If you want the CLI and development skills without the MCP server, install the `b2c-cli` and `b2c` plugins from the same marketplace.
-
-## Step 6: Connect Cursor, Copilot, Codex or Gemini
-
-Steps 1 to 4 are the same for every agent. Only the way you register the server changes.
-
-```mermaid
-flowchart LR
-    CC[Claude Code] --> M[B2C MCP server]
-    CU[Cursor] --> M
-    CO[GitHub Copilot] --> M
-    CX[Codex] --> M
-    G[Gemini CLI] --> M
-    M --> P[Same .env and dw.json]
-    P --> S[(Your sandbox)]
-    classDef focus fill:#5B3BD6,stroke:#C9BFFF,color:#FFFFFF
-    class M focus
-```
-
-### Cursor
-
-Add this to `.cursor/mcp.json` in the project, then reload the server. See the [Cursor MCP documentation](https://cursor.com/docs/context/mcp).
-
-```json
-{
-  "mcpServers": {
-    "b2c-dx-mcp": {
-      "command": "npx",
-      "args": ["-y", "@salesforce/b2c-dx-mcp@latest"]
-    }
-  }
-}
-```
-
-### GitHub Copilot in VS Code
-
-Open the Command Palette and run **Chat: Install Plugin from Source**. Enter `SalesforceCommerceCloud/b2c-developer-tooling`, then select `b2c-dx-mcp`. To set it up by hand, add this to `.vscode/mcp.json`. The top-level key is `servers`, not `mcpServers`. See the [VS Code MCP documentation](https://code.visualstudio.com/docs/copilot/customization/mcp-servers).
-
-```json
-{
-  "servers": {
-    "b2c-dx-mcp": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@salesforce/b2c-dx-mcp@latest"]
-    }
-  }
-}
-```
-
-### Codex
-
-```bash
-codex plugin marketplace add SalesforceCommerceCloud/b2c-developer-tooling
-codex plugin add b2c-dx-mcp@b2c-developer-tooling
-```
-
-Start a new session afterwards. The [Codex MCP documentation](https://developers.openai.com/codex/mcp/) covers manual setup.
-
-### Gemini CLI
-
-```bash
-gemini mcp add --scope user b2c-dx-mcp -- npx -y @salesforce/b2c-dx-mcp@latest
-```
-
-See the [Gemini CLI MCP documentation](https://geminicli.com/docs/tools/mcp-server/).
-
-### Any other agent
-
-If your agent supports local MCP servers, add one that uses stdio, with the command `npx` and the arguments `-y @salesforce/b2c-dx-mcp@latest`. The [B2C MCP page](https://salesforcecommercecloud.github.io/b2c-developer-tooling/mcp/) covers Copilot CLI, OpenCode, Windsurf, Windows and more.
+Do not treat any of these as complete isolation. An agent that can run shell commands may still reach a file that its own file tools cannot. Salesforce has a guide to [agent sandboxing](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/agent-sandboxing.html) if you need a firmer boundary.
 
 ## Step 7: Decide what the agent may change
 
@@ -413,7 +443,7 @@ flowchart TB
 | --- | --- | --- |
 | `READ_ONLY` | Blocks changes and allows known searches | First setup, investigations, shared sandboxes |
 | `NO_DELETE` | Allows writes but blocks DELETE requests | Active development on your own sandbox |
-| `NONE` | Adds no limit | The default. Avoid it with an agent |
+| `NONE` | Adds no limit of its own. Any rules you add still apply | The default. Avoid it with an agent |
 
 While `READ_ONLY` is on, running a job or activating code is blocked, and so is a CLI upload. That is the point. When you need one kind of change, add a rule for it instead of removing the level. This one asks before each product update made through the MCP server:
 
@@ -465,7 +495,7 @@ Documentation search works without any sandbox credentials, so it is a good firs
 
 ### Tell the agent when to use the tools
 
-Add a short section to `CLAUDE.md`. Codex reads `AGENTS.md`, and other agents have their own file. Salesforce has a longer [project setup example](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/project-setup.html).
+Add a short section to your agent's instructions file. Claude Code reads `CLAUDE.md` and Codex reads `AGENTS.md`. Other agents have their own file. Salesforce has a longer [project setup example](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/project-setup.html).
 
 ```markdown
 ## Salesforce B2C Commerce
@@ -514,10 +544,10 @@ An administrator can fix it in Account Manager:
 3. Click the filter button next to the role, choose the organization and add the sandbox.
 4. Save, then run `b2c sites list` again.
 
-To see what the client holds now, someone with access to API clients can run this. It opens a browser sign-in.
+To see what the client holds now, someone with access to API clients can run this. It opens a browser and signs in with their own account through the built-in client of the CLI.
 
 ```bash
-b2c am clients get <client-id> --expand organizations,roles --json --user-auth
+b2c am clients get <client-id> --expand organizations,roles --json --default-client
 ```
 
 ## Final checklist
@@ -527,7 +557,7 @@ b2c am clients get <client-id> --expand organizations,roles --json --user-auth
 - The client has one role, one sandbox in its filter and only the scopes you need.
 - `b2c sites list` works from the project root.
 - The agent reports the right hostname and the `READ_ONLY` level.
-- The agent is denied direct access to both secret files.
+- The agent is blocked from both secret files, as far as its settings allow.
 - The secret was shared through a password manager, not chat or email.
 - No scratch file with credentials is left in the project.
 
