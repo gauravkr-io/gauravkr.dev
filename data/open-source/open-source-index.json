@@ -18,12 +18,17 @@
     {
       "slug": "cartridge-compass",
       "title": "Cartridge Compass",
-      "subtitle": "Project context for AI agents working in SFCC",
-      "summary": "Nine agent skills that give an AI coding agent a map of a real Salesforce Commerce Cloud project, across sites, cartridges and repositories. It is read-only and says unknown instead of guessing.",
+      "subtitle": "Agent skills for working safely in SFCC projects",
+      "summary": "Twenty-two agent skills that help an AI coding agent understand, build, check and audit a real Salesforce Commerce Cloud project, across sites, cartridges and repositories. They say unknown instead of guessing.",
       "topic": "Agent Skills",
       "technologies": [
         "SFCC",
         "SFRA",
+        "SiteGenesis",
+        "SCAPI",
+        "OCAPI",
+        "PWA Kit",
+        "Storefront Next",
         "Claude Code",
         "Cursor",
         "GitHub Copilot",
@@ -31,11 +36,11 @@
         "Agent Skills"
       ],
       "badges": [
-        "9 skills",
-        "Read-only",
+        "22 skills",
+        "Read-only script",
         "Zero dependencies"
       ],
-      "version": "1.1.0",
+      "version": "3.0.2",
       "status": "Released",
       "repoUrl": "https://github.com/gauravkr-io/cartridge-compass-skills",
       "coverImage": "/assets/images/open-source/cartridge-compass.webp",
