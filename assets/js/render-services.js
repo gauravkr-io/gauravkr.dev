@@ -14,7 +14,7 @@ import {
   setDocumentMeta
 } from './utils.js';
 import { icon, iconRaw } from './icons.js';
-import { sectionHead, tagRow, pageHead, emptyState, statusChip } from './components.js';
+import { sectionHead, tagRow, pageHead, emptyState } from './components.js';
 import { getServices, getService } from './data-loader.js';
 
 function serviceIcon(name) {
@@ -33,11 +33,11 @@ export function serviceCard(service, { lead = false } = {}) {
           width="1200"
           height="750"
         />
-        ${lead ? raw(html`<span class="service-card__lead">${statusChip(service.tagline)}</span>`) : ''}
       </div>
 
       <div class="service-card__body">
         <span class="capability__icon" aria-hidden="true">${serviceIcon(service.icon)}</span>
+        ${lead ? raw(html`<div class="entry-card__meta entry-card__label"><span>${service.tagline}</span></div>`) : ''}
         <h3 class="service-card__title">${service.title}</h3>
         <p class="service-card__text">${service.shortDescription}</p>
         ${tagRow(service.technologies, { limit: 3 })}

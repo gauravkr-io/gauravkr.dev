@@ -17,7 +17,7 @@ import {
   setDocumentMeta
 } from './utils.js';
 import { iconRaw } from './icons.js';
-import { pageHead, emptyState, tagRow, statusChip } from './components.js';
+import { pageHead, emptyState, tagRow } from './components.js';
 import { getOpenSourceIndex, getRepository } from './data-loader.js';
 import { refreshScrollReveal } from './scroll-animations.js';
 
@@ -63,10 +63,10 @@ export function renderRepositoryCard(repository) {
           width="1800"
           height="1200"
         />
-        <span class="entry-card__badge">${statusChip(repository.status)}</span>
       </div>
 
       <div class="entry-card__body">
+        <div class="entry-card__meta entry-card__label"><span>${repository.status}</span></div>
         <div class="entry-card__meta">
           <span>${repository.topic}</span>
           ${repository.version ? raw(html`<span>v${repository.version}</span>`) : ''}

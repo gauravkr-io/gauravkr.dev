@@ -18,7 +18,7 @@ import {
   setDocumentMeta
 } from './utils.js';
 import { iconRaw } from './icons.js';
-import { pageHead, emptyState, tagRow, statusChip } from './components.js';
+import { pageHead, emptyState, tagRow } from './components.js';
 import { getCoursesIndex, getCourse } from './data-loader.js';
 import { refreshScrollReveal } from './scroll-animations.js';
 
@@ -34,10 +34,10 @@ export function courseCard(course) {
           width="1200"
           height="675"
         />
-        <span class="entry-card__badge">${statusChip(course.status)}</span>
       </div>
 
       <div class="entry-card__body">
+        <div class="entry-card__meta entry-card__label"><span>${course.status}</span></div>
         <div class="entry-card__meta">
           <span>${course.difficulty}</span>
           <span>${pluralise(course.moduleCount, 'module')}</span>

@@ -4,6 +4,7 @@ title: "OCAPI or SCAPI: choosing without regretting it later"
 subtitle: "The two Salesforce Commerce APIs overlap enough to look interchangeable and differ enough to make the wrong pick a migration."
 summary: "The two Salesforce Commerce APIs overlap enough to look interchangeable and differ enough to make the wrong pick a migration. A practical way to decide."
 category: "E-Commerce"
+extraCategories: ["SFCC"]
 tags: ["SFCC","OCAPI","SCAPI","Architecture"]
 date: "2026-07-30"
 readingTime: "8 min read"

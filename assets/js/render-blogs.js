@@ -39,10 +39,12 @@ export function blogCard(post) {
           width="1200"
           height="675"
         />
-        <span class="entry-card__badge">${mapTo(categories, (name) => html`<span class="chip chip--accent chip--status">${name}</span>`)}</span>
       </div>
 
       <div class="entry-card__body">
+        <div class="entry-card__meta entry-card__label">
+          ${mapTo(categories, (name) => html`<span>${name}</span>`)}
+        </div>
         <div class="entry-card__meta">
           <span>${formatDate(post.date)}</span>
           <span>${post.readingTime}</span>

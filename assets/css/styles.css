@@ -899,12 +899,6 @@ body.is-nav-open {
   transform: scale(1.05);
 }
 
-.service-card__lead {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-}
-
 .service-card__body {
   display: flex;
   flex-direction: column;
@@ -991,15 +985,6 @@ body.is-nav-open {
   transform: scale(1.05);
 }
 
-.entry-card__badge {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
-}
-
 .entry-card__body {
   display: flex;
   flex-direction: column;
@@ -1024,6 +1009,11 @@ body.is-nav-open {
   content: "·";
   margin-right: var(--space-3);
   opacity: 0.6;
+}
+
+.entry-card__label {
+  font-weight: var(--weight-semibold);
+  color: var(--accent-strong);
 }
 
 .entry-card__title {
